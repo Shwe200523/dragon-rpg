@@ -1,0 +1,308 @@
+/* ===== 全体の見た目 ===== */
+body {
+  margin: 0;
+  background: #000;          /* 背景は黒 */
+  color: #fff;               /* 文字は白 */
+  font-family: "DotGothic16", monospace;
+}
+
+#game {
+  max-width: 480px;
+  margin: 0 auto;
+  padding: 16px;
+  box-sizing: border-box;
+}
+
+/* かくすためのクラス */
+.hidden {
+  display: none !important;
+}
+
+/* ===== レトロなウィンドウ（白い二重わく） ===== */
+.window {
+  border: 4px solid #fff;
+  border-radius: 6px;
+  outline: 2px solid #000;
+  box-shadow: 0 0 0 6px #fff;
+  background: #000;
+  padding: 10px 12px;
+  margin: 18px 6px;
+}
+
+/* ===== タイトル画面 ===== */
+.title {
+  text-align: center;
+  padding-top: 60px;
+}
+.title-dragon {
+  font-size: 120px;
+  filter: drop-shadow(0 0 20px #ff4a1a);
+  animation: float 2s ease-in-out infinite;
+}
+.title h1 {
+  font-size: 34px;
+  color: #ffd800;
+  text-shadow: 3px 3px 0 #b33a00;
+  margin: 10px 0 4px;
+}
+.subtitle {
+  color: #aaa;
+  margin: 0 0 40px;
+}
+#start-btn {
+  width: 80%;
+  animation: blink-slow 1.2s infinite;
+}
+#start-btn:disabled {
+  animation: none;
+}
+
+/* ===== 戦いの場面（夜空と地面の背景） ===== */
+.battlefield {
+  position: relative;
+  height: 280px;
+  border: 4px solid #fff;
+  border-radius: 6px;
+  overflow: hidden;
+  background:
+    radial-gradient(circle at 80% 15%, #fff8c0 0 12px, transparent 13px),   /* 月 */
+    linear-gradient(#0b0a2a 0%, #33215e 58%, #4a2f1a 58%, #24160c 100%);    /* 空と地面 */
+}
+
+/* ドラゴンの場所（ふわふわ浮いている） */
+.dragon-area {
+  position: absolute;
+  top: 12px;
+  left: 0;
+  right: 0;
+  text-align: center;
+  animation: float 2.5s ease-in-out infinite;
+}
+.enemy-name {
+  font-size: 15px;
+  text-shadow: 2px 2px 0 #000;
+}
+.dragon-area .hp-bar {
+  width: 50%;
+  margin: 4px auto;
+}
+
+/* 勇者の場所（左下） */
+.hero-area {
+  position: absolute;
+  bottom: 14px;
+  left: 30px;
+}
+
+.sprite {
+  line-height: 1;
+}
+.dragon {
+  font-size: 110px;
+  filter: drop-shadow(0 6px 4px rgba(0, 0, 0, 0.6));
+}
+.hero {
+  font-size: 60px;
+  transform: scaleX(-1);   /* 右（ドラゴンのほう）を向かせる */
+}
+
+/* 怒ったドラゴンは赤く光る */
+.dragon.angry {
+  filter: drop-shadow(0 0 14px #ff2a2a) saturate(2);
+}
+
+/* ===== ダメージの数字（ポンッと出て消える） ===== */
+.damage {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 45%;
+  text-align: center;
+  font-size: 32px;
+  color: #fff;
+  text-shadow: 3px 3px 0 #000, -1px -1px 0 #000;
+  opacity: 0;
+  pointer-events: none;
+}
+.pop {
+  animation: pop 0.9s;
+}
+@keyframes pop {
+  0%   { opacity: 1; transform: translateY(0) scale(1.5); }
+  30%  { opacity: 1; transform: translateY(-20px) scale(1); }
+  100% { opacity: 0; transform: translateY(-40px); }
+}
+
+/* ===== ステータス ===== */
+.status-name {
+  font-size: 18px;
+  margin-bottom: 4px;
+}
+.status-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 14px;
+}
+.status-row .hp-bar {
+  flex: 1;
+}
+.status-row span:last-child {
+  width: 64px;
+  text-align: right;
+}
+
+/* HPバー */
+.hp-bar {
+  height: 10px;
+  margin: 4px 0;
+  border: 2px solid #fff;
+  background: #333;
+}
+.hp-fill {
+  width: 100%;
+  height: 100%;
+  background: #3cd34a;       /* 元気なときは緑 */
+  transition: width 0.4s;    /* なめらかに減る */
+}
+.hp-fill.low {
+  background: #e63c3c;       /* ピンチのときは赤 */
+}
+.hp-fill.mp {
+  background: #3c8ce6;       /* MPは青 */
+}
+
+/* ===== 戦いのメッセージ ===== */
+#log {
+  height: 110px;
+  overflow-y: auto;
+  font-size: 16px;
+  line-height: 1.7;
+}
+#log p {
+  margin: 0;
+}
+#log .critical { color: #ffd800; }   /* 会心・大ダメージは黄色 */
+#log .danger   { color: #ff6b6b; }   /* ドラゴンの大技は赤 */
+#log .talk     { color: #8fd3ff; }   /* セリフは水色 */
+#log .heal     { color: #7dff8a; }   /* 回復は緑 */
+
+/* ===== ボタン ===== */
+.commands {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+}
+.commands .wide {
+  grid-column: 1 / 3;
+}
+button {
+  font-family: inherit;
+  font-size: 18px;
+  padding: 10px 0;
+  color: #fff;
+  background: #000;
+  border: 4px solid #fff;
+  border-radius: 6px;
+  cursor: pointer;
+}
+button small {
+  display: block;
+  font-size: 12px;
+  color: #aaa;
+}
+button:active {
+  background: #fff;
+  color: #000;
+}
+button:disabled {
+  opacity: 0.4;
+  cursor: default;
+}
+
+/* ===== 勝敗の表示 ===== */
+#result {
+  text-align: center;
+}
+#result-text {
+  font-size: 20px;
+  margin: 0 0 8px;
+}
+.rank {
+  color: #ffd800;
+  margin: 0 0 12px;
+}
+#retry-btn {
+  width: 100%;
+}
+
+/* ===== 画面が赤く光る ===== */
+#flash {
+  position: fixed;
+  inset: 0;
+  background: #ff0000;
+  opacity: 0;
+  pointer-events: none;   /* クリックのじゃまをしない */
+  z-index: 10;
+}
+.flash {
+  animation: flash 0.3s;
+}
+@keyframes flash {
+  0%   { opacity: 0.5; }
+  100% { opacity: 0; }
+}
+
+/* ===== いろいろなアニメーション ===== */
+
+/* ふわふわ浮く */
+@keyframes float {
+  0%, 100% { transform: translateY(0); }
+  50%      { transform: translateY(-8px); }
+}
+
+/* ゆっくり点滅（スタートボタン） */
+@keyframes blink-slow {
+  0%, 100% { opacity: 1; }
+  50%      { opacity: 0.4; }
+}
+
+/* ダメージを受けたら点滅 */
+.hit {
+  animation: blink 0.4s;
+}
+@keyframes blink {
+  0%, 50%, 100% { opacity: 1; }
+  25%, 75%      { opacity: 0; }
+}
+
+/* 勇者が前にとびだして攻撃 */
+.hero.attack {
+  animation: hero-attack 0.4s;
+}
+@keyframes hero-attack {
+  0%, 100% { transform: scaleX(-1) translate(0, 0); }
+  50%      { transform: scaleX(-1) translate(-60px, -40px); }
+}
+
+/* ドラゴンがぐっと前に出て攻撃 */
+.dragon.attack {
+  animation: dragon-attack 0.5s;
+}
+@keyframes dragon-attack {
+  0%, 100% { transform: scale(1); }
+  50%      { transform: scale(1.35) translateY(30px); }
+}
+
+/* 会心の一撃・大技で画面が揺れる */
+.shake {
+  animation: shake 0.4s;
+}
+@keyframes shake {
+  0%   { transform: translate(0, 0); }
+  20%  { transform: translate(-8px, 4px); }
+  40%  { transform: translate(8px, -4px); }
+  60%  { transform: translate(-6px, 2px); }
+  80%  { transform: translate(6px, -2px); }
+  100% { transform: translate(0, 0); }
+}

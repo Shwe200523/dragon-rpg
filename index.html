@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <!-- スマホでも見やすくするための設定 -->
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>勇者とドラゴン</title>
+
+  <!-- ドット絵っぽい日本語フォント（Google Fonts） -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=DotGothic16&display=swap" rel="stylesheet">
+
+  <!-- PyScript（公式CDN・2026.7.3） -->
+  <link rel="stylesheet" href="https://pyscript.net/releases/2026.7.3/core.css">
+  <script type="module" src="https://pyscript.net/releases/2026.7.3/core.js"></script>
+
+  <!-- 自分で作った見た目のファイル -->
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <!-- ダメージを受けたとき画面が赤く光るための板 -->
+  <div id="flash"></div>
+
+  <main id="game">
+
+    <!-- ========== タイトル画面 ========== -->
+    <section id="title-screen" class="title">
+      <div class="title-dragon">🐉</div>
+      <h1>勇者とドラゴン</h1>
+      <p class="subtitle">〜 いにしえの ほのおの洞くつ 〜</p>
+      <!-- Pythonの準備ができるまで押せない -->
+      <button id="start-btn" disabled>よみこみ中…</button>
+    </section>
+
+    <!-- ========== 戦闘画面（最初はかくしておく） ========== -->
+    <section id="battle" class="hidden">
+
+      <!-- 戦いの場面（背景つき） -->
+      <div class="battlefield">
+        <!-- ドラゴン -->
+        <div class="dragon-area">
+          <div id="dragon-name" class="enemy-name">ドラゴン</div>
+          <div class="hp-bar"><div id="dragon-hp-fill" class="hp-fill"></div></div>
+          <div id="dragon-sprite" class="sprite dragon">🐉</div>
+          <div id="dragon-damage" class="damage"></div>
+        </div>
+        <!-- 勇者 -->
+        <div class="hero-area">
+          <div id="hero-sprite" class="sprite hero">🧝</div>
+          <div id="hero-damage" class="damage"></div>
+        </div>
+      </div>
+
+      <!-- 勇者のステータス -->
+      <div class="window status">
+        <div class="status-name">勇者</div>
+        <div class="status-row">
+          <span>HP</span>
+          <div class="hp-bar"><div id="hero-hp-fill" class="hp-fill"></div></div>
+          <span id="hero-hp-text"></span>
+        </div>
+        <div class="status-row">
+          <span>MP</span>
+          <div class="hp-bar"><div id="hero-mp-fill" class="hp-fill mp"></div></div>
+          <span id="hero-mp-text"></span>
+        </div>
+      </div>
+
+      <!-- 戦いのメッセージ -->
+      <div id="log" class="window"></div>
+
+      <!-- 行動ボタン -->
+      <div id="commands" class="commands">
+        <button id="attack-btn">たたかう</button>
+        <button id="magic-btn">まほう<small>MP5</small></button>
+        <button id="special-btn">ひっさつ<small>MP10</small></button>
+        <button id="herb-btn">やくそう<small id="herb-count">のこり3</small></button>
+        <button id="run-btn" class="wide">にげる</button>
+      </div>
+
+      <!-- 勝敗の表示と「もう一度遊ぶ」ボタン -->
+      <div id="result" class="window hidden">
+        <p id="result-text"></p>
+        <p id="rank-text" class="rank"></p>
+        <button id="retry-btn">もう一度遊ぶ</button>
+      </div>
+    </section>
+  </main>
+
+  <!-- Pythonのプログラムを読み込む -->
+  <script type="py" src="main.py"></script>
+</body>
+</html>
